@@ -29,6 +29,8 @@ Plug('hrsh7th/vim-vsnip')
 
 Plug('Yggdroot/indentLine')
 Plug('airblade/vim-gitgutter')
+Plug('benknoble/scribble.vim')
+Plug('benknoble/vim-racket')
 Plug('cespare/vim-toml')
 Plug('dag/vim-fish')
 Plug('elixir-lang/vim-elixir')
@@ -53,7 +55,6 @@ Plug('timonv/vim-cargo')
 Plug('tpope/vim-commentary')
 Plug('tpope/vim-sleuth')
 Plug('tpope/vim-surround')
-Plug('wlangstroth/vim-racket')
 
 vim.call('plug#end')
 
