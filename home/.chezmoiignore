@@ -35,8 +35,9 @@ Library
 AppData
 {{- end }}
 
-{{- /* omp: track only agent/config.yml, agent/AGENTS.md, agent/themes/ and
-       agent/extensions/, plus agent/models.yml with the inkling feature on.
+{{- /* omp: track only agent/config.yml, agent/AGENTS.md, agent/themes/,
+       agent/extensions/ and agent/skills/, plus agent/models.yml with the
+       inkling feature on.
        Everything else under agent/ is ignored so auth tokens, sessions,
        caches and *.db files never get added, including ones that don't exist
        yet. With the omp feature off, its `.omp` target above wins over these
@@ -47,6 +48,7 @@ AppData
 !.omp/agent/AGENTS.md
 !.omp/agent/themes
 !.omp/agent/extensions
+!.omp/agent/skills
 {{- if $f.inkling }}
 !.omp/agent/models.yml
 {{- end }}
