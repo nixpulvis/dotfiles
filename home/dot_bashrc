@@ -39,8 +39,10 @@ __prompt_command() {
 	# 2-arg __git_ps1 (PROMPT_COMMAND mode) enables SHOWCOLORHINTS.
 	# pre : window title + red user @ blue host : green abbreviated pwd
 	# post: jj or git segment is inserted between pre and post; end with " $ "
+	# The directory is left as ${__prompt_dir} for PS1 to expand, so a $, ` or
+	# \ in its name is not run or read as a prompt escape.
 	__prompt_vcs_ps1 \
-		"\[\033]0;\w\007\]\[\033[31m\]\u\[\033[0m\]@\[\033[34m\]\h\[\033[0m\]:\[\033[32m\]$__prompt_dir\[\033[0m\]" \
+		"\[\033]0;\w\007\]\[\033[31m\]\u\[\033[0m\]@\[\033[34m\]\h\[\033[0m\]:\[\033[32m\]\${__prompt_dir}\[\033[0m\]" \
 		" \\\$ "
 }
 
