@@ -37,12 +37,15 @@ awk -v type=$TYPE '
 }
 END {
 	mem_percent=(mem_total - mem_free) / mem_total * 100
+	percent=mem_percent
+	if (type == "swap")
+		percent=(swap_total > 0) ? (swap_total - swap_free) / swap_total * 100 : 0
 
 	# full text
 	if (type == "swap")
-		printf("%.1fG/%.1fG\n", (mem_total - mem_free)/1024/1024, mem_total/1024/1024)
+		printf("%.1fG/%.1fG\n", (swap_total - swap_free)/1024/1024, swap_total/1024/1024)
 	else
-		printf("%.1fG/%.1fG (%d%)\n",
+		printf("%.1fG/%.1fG (%d%%)\n",
 			   (mem_total - mem_free)/1024/1024,
 			   mem_total/1024/1024,
 		   	   mem_percent)
@@ -52,7 +55,7 @@ END {
 	# TODO: short text
 	print ""
 
-	if (mem_percent >= 50) {
+	if (percent >= 50) {
 		print "#161616"
 		print "#FE340A"
 	}

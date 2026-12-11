@@ -55,11 +55,13 @@ label=
 
 # Here lies our system clock. This is *critical* to be up to date, and
 # correctly configured. Mistakes here can cause real world issues.
-[_date]
+[date]
+command=date "+%a %Y-%m-%d"
 label= 
 separator=false
 separator_block_width=10
 
 [time]
+command=date "+%H:%M:%S"
 label= 
 interval=1
