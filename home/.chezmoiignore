@@ -6,8 +6,10 @@
 {{ . }}
 {{- end }}{{ end }}{{ end }}
 
-{{- /* The ssh-agent systemd user service is Linux only. */ -}}
-{{- if ne .chezmoi.os "linux" }}
+{{- /* The ssh-agent systemd user service is Linux only. Windows also has the
+       sshAgent feature, for its Git Bash agent, so drop the service there. The
+       feature already ignores it on macOS. */ -}}
+{{- if eq .chezmoi.os "windows" }}
 .config/systemd
 {{- end }}
 
