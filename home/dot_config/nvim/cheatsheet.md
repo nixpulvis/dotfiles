@@ -247,6 +247,7 @@ column.
 | `:Goyo` | Distraction-free writing mode on / off |
 | `Ctrl-H` / `Ctrl-L` | On the `:` line: move left / right |
 | `Ctrl-K` / `Ctrl-J` | On the `:` line: previous / next command from history |
+| `Ctrl-A` / `Ctrl-E` | On the `:` line: go to the start / end |
 
 ## Learning more
 

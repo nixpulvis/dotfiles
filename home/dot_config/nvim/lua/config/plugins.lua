@@ -1,4 +1,5 @@
--- Plugins, managed by vim-plug, and their settings.
+-- Plugins, managed by vim-plug. Their settings are in ~/.vim/plugin/shared.vim
+-- or in the module that uses them.
 
 -- stdpath('data') is ~/.local/share/nvim on Linux/macOS and
 -- %LOCALAPPDATA%\nvim-data on Windows; its site/ dir is on 'runtimepath'.
@@ -18,6 +19,9 @@ end
 local Plug = vim.fn['plug#']
 vim.call('plug#begin')
 
+-- The plugins Vim uses too.
+vim.cmd.source(vim.fn.fnameescape(vim.fn.expand('~/.vim/plugs.vim')))
+
 Plug('neovim/nvim-lspconfig')
 Plug('hrsh7th/cmp-nvim-lsp')
 Plug('hrsh7th/cmp-buffer')
@@ -27,34 +31,9 @@ Plug('hrsh7th/nvim-cmp')
 Plug('hrsh7th/cmp-vsnip')
 Plug('hrsh7th/vim-vsnip')
 
-Plug('Yggdroot/indentLine')
-Plug('airblade/vim-gitgutter')
 Plug('benknoble/scribble.vim')
-Plug('benknoble/vim-racket')
-Plug('cespare/vim-toml')
-Plug('dag/vim-fish')
-Plug('elixir-lang/vim-elixir')
-Plug('elzr/vim-json')
-Plug('ervandew/supertab')
 Plug('ibhagwan/fzf-lua')
-Plug('itchyny/lightline.vim')
 Plug('jiangmiao/auto-pairs')
-Plug('jremmen/vim-ripgrep')
-Plug('junegunn/goyo.vim')
--- TODO: Need to figure out a way to dim without 256 colors.
--- Plug 'junegunn/limelight.vim'
-Plug('jvoorhis/coq.vim')
-Plug('kmyk/brainfuck-highlight.vim')
-Plug('mbbill/undotree')
-Plug('mhinz/vim-startify')
-Plug('ntpeters/vim-better-whitespace')
-Plug('psosera/ott-vim')
-Plug('rust-lang/rust.vim')
-Plug('scrooloose/nerdtree')
-Plug('timonv/vim-cargo')
-Plug('tpope/vim-commentary')
-Plug('tpope/vim-sleuth')
-Plug('tpope/vim-surround')
 
 vim.call('plug#end')
 
@@ -66,9 +45,3 @@ for _, plug in pairs(vim.g.plugs) do
         break
     end
 end
-
--- Settings for plugins with no module of their own here.
-vim.g.SuperTabDefaultCompletionType = "context"
-vim.g.rg_highlight = true
-vim.g.startify_change_to_dir = 0
-vim.g.startify_custom_header = 'startify#fortune#quote()'

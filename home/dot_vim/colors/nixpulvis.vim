@@ -57,9 +57,6 @@ else
     let s:pop_bg = 15
 endif
 
-" TODO: Not working.
-let g:limelight_conceal_ctermfg = 'gray'
-
 let g:indentLine_bgcolor_term = 'NONE'
 let g:indentLine_color_term = s:raise
 

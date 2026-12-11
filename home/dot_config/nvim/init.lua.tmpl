@@ -1,7 +1,7 @@
 -- Neovim config, in modules under lua/config/:
 --
---   plugins     vim-plug, the plugin list and plugin settings
---   options     editor options and the color scheme
+--   plugins     vim-plug and the plugins only Nvim uses
+--   options     the color scheme and the options only Nvim has
 --   keymaps     general keys
 --   quickfix    keys in quickfix and location lists
 --   completion  completion menus (nvim-cmp)
@@ -10,7 +10,8 @@
 --   statusline  the status line (lightline)
 --
 -- Language server configs are in lsp/ and after/lsp/, and cheatsheet.md lists
--- the keys.
+-- the keys. The plugins, options and keys Vim has too are in ~/.vim/plugs.vim
+-- and ~/.vim/plugin/shared.vim.
 
 -- First: it puts the plugins on 'runtimepath' for the rest.
 require('config.plugins')
