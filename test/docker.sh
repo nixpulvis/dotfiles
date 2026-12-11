@@ -4,7 +4,8 @@
 # from macOS. The container boots systemd and the test user gets a user manager,
 # as on a real login. It's removed on exit, so your machine isn't touched.
 #
-#   test/docker.sh              # Debian/Ubuntu (apt)   [native multi-arch]
+#   test/docker.sh              # Ubuntu (apt)   [native multi-arch]
+#   test/docker.sh debian       # Debian stable (apt)
 #   test/docker.sh arch         # Arch (pacman)   [x86-64 docker hosts only, e.g. CI]
 #   INSTALL=1 test/docker.sh    # also run the real package installs
 #   PLATFORM=linux/amd64 ...    # force a platform (needs qemu/binfmt)
@@ -36,8 +37,9 @@ case "$DISTRO" in
         fi
         IMAGE=archlinux:latest; PREP='pacman -Syu --noconfirm --needed git curl sudo openssh' ;;
     ubuntu|debian)
-        IMAGE=ubuntu:latest; PREP='ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git curl sudo ca-certificates openssh-client procps systemd libpam-systemd' ;;
-    *) echo "unknown distro: $DISTRO (use ubuntu|arch)" >&2; exit 2 ;;
+        IMAGE=ubuntu:latest; [ "$DISTRO" = debian ] && IMAGE=debian:stable
+        PREP='ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git curl sudo ca-certificates openssh-client procps systemd libpam-systemd' ;;
+    *) echo "unknown distro: $DISTRO (use ubuntu|debian|arch)" >&2; exit 2 ;;
 esac
 
 PLATARG=''
