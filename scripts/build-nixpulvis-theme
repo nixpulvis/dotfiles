@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
 """Build Zed's nixpulvis themes from the Vim color scheme and Alacritty colors.
 
-~/.vim/colors/nixpulvis.vim decides which terminal color number each thing
-gets; Alacritty's color files decide what those numbers look like. For each
-of dark and light, this loads the scheme in a clean headless Neovim with that
-'background', resolves every group Zed needs to a color number, looks the
+home/dot_vim/colors/nixpulvis.vim decides which terminal color number each
+thing gets. Alacritty's color files decide what those numbers look like. For
+each of dark and light, this loads the scheme in a clean headless Neovim with
+that 'background', resolves every group Zed needs to a color number, looks the
 numbers up in the matching Alacritty palette, and writes both themes to
-~/.config/zed/themes/nixpulvis.json. Rerun it after changing either side.
+home/dot_config/zed/themes/nixpulvis.json. It reads and writes the chezmoi
+source tree, not the home directory, so rerun it after changing either side
+and then apply.
 """
 
 import json
+import os
 import subprocess
-import tempfile
 import tomllib
 from pathlib import Path
 
-HOME = Path.home()
-ALACRITTY = HOME / ".config/alacritty"
+SOURCE = Path(__file__).resolve().parent.parent / "home"
+VIM = SOURCE / "dot_vim"
+ALACRITTY = SOURCE / "dot_config/alacritty"
 # (Zed theme name, Vim 'background', Alacritty colors file)
 THEMES = [
     ("nixpulvis", "dark", ALACRITTY / "nixpulvis-dark.toml"),
     ("nixpulvis light", "light", ALACRITTY / "nixpulvis-light.toml"),
 ]
-OUTPUT = HOME / ".config/zed/themes/nixpulvis.json"
+OUTPUT = SOURCE / "dot_config/zed/themes/nixpulvis.json"
 
 ANSI = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
@@ -93,9 +96,11 @@ UI_GROUPS = [
     "LspReferenceRead", "LspReferenceWrite",
 ]
 
+# Prints each group in $GROUPS (a JSON list) as its resolved color numbers and
+# attributes. It runs as one :lua line, so it has no comments.
 DUMP_LUA = """
 local out = {}
-for _, name in ipairs(vim.json.decode(%s)) do
+for _, name in ipairs(vim.json.decode(os.getenv('GROUPS'))) do
   local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
   out[name] = { fg = hl.ctermfg, bg = hl.ctermbg, attrs = hl.cterm or vim.empty_dict() }
 end
@@ -125,11 +130,6 @@ def load_alacritty(path):
     return merge(config, data)
 
 
-def hex_color(value):
-    value = value.strip().upper().replace("0X", "#")
-    return value if value.startswith("#") else "#" + value
-
-
 def dim(color):
     """Alacritty's default dim foreground: the foreground at 66%."""
     r, g, b = (int(color[i:i + 2], 16) * 66 // 100 for i in (1, 3, 5))
@@ -150,20 +150,18 @@ def xterm_256():
 
 
 def load_highlights(groups, background):
-    with tempfile.NamedTemporaryFile("w", suffix=".lua") as script:
-        script.write(DUMP_LUA % json.dumps(json.dumps(groups)))
-        script.flush()
-        result = subprocess.run(
-            [
-                "nvim", "--clean", "--headless",
-                "--cmd", "set runtimepath^=~/.vim runtimepath+=~/.vim/after",
-                "-c", f"set notermguicolors background={background}",
-                "-c", "colorscheme nixpulvis",
-                "-c", f"luafile {script.name}",
-                "-c", "qa!",
-            ],
-            capture_output=True, text=True,
-        )
+    result = subprocess.run(
+        [
+            "nvim", "--clean", "--headless",
+            "--cmd", f"set runtimepath^={VIM} runtimepath+={VIM / 'after'}",
+            "-c", f"set notermguicolors background={background}",
+            "-c", "colorscheme nixpulvis",
+            "-c", "lua " + " ".join(DUMP_LUA.split()),
+            "-c", "qa!",
+        ],
+        env={**os.environ, "GROUPS": json.dumps(groups)},
+        capture_output=True, text=True,
+    )
     highlights = json.loads(result.stdout)
     if highlights.pop("colors_name", None) != "nixpulvis":
         raise SystemExit(f"nvim failed to load nixpulvis:\n{result.stderr}")
@@ -171,14 +169,16 @@ def load_highlights(groups, background):
 
 
 def build_style(colors_file, background):
+    # The palette files write every color as "#RRGGBB" in capitals, which is
+    # the form Zed takes, so the values go through as they are.
     colors = load_alacritty(colors_file)["colors"]
-    primary = {k: hex_color(v) for k, v in colors["primary"].items()}
+    primary = colors["primary"]
     palette = xterm_256()
     for i, name in enumerate(ANSI):
-        palette[i] = hex_color(colors["normal"][name])
-        palette[i + 8] = hex_color(colors["bright"][name])
+        palette[i] = colors["normal"][name]
+        palette[i + 8] = colors["bright"][name]
     for entry in colors.get("indexed_colors", []):
-        palette[entry["index"]] = hex_color(entry["color"])
+        palette[entry["index"]] = entry["color"]
     default_fg = primary["foreground"]
     default_bg = primary["background"]
 
@@ -197,15 +197,14 @@ def build_style(colors_file, background):
     def bg(group):
         return resolve(group)[1]
 
-    def alpha(color, a):
-        return color + a
-
+    # Colors with an alpha take it as two hex digits on the end, e.g. "1A" is
+    # 10% and "80" is 50%.
     style = {}
 
     def status(key, color):
         style[key] = color
-        style[f"{key}.background"] = alpha(color, "1A")
-        style[f"{key}.border"] = alpha(color, "66")
+        style[f"{key}.background"] = color + "1A"
+        style[f"{key}.border"] = color + "66"
 
     style["accents"] = [palette[i] for i in (4, 5, 3, 2, 6, 1)]
 
@@ -213,7 +212,7 @@ def build_style(colors_file, background):
         "background": bg("StatusLine"),
         "surface.background": bg("Normal"),
         "elevated_surface.background": bg("Pmenu"),
-        "drop_target.background": alpha(bg("Visual"), "80"),
+        "drop_target.background": bg("Visual") + "80",
 
         # Vim's VertSplit is a filled 236 column; as a 1px line it vanishes on
         # the 236 tab and title bars, so Zed's main borders use nvim's float
@@ -260,10 +259,10 @@ def build_style(colors_file, background):
         "panel.background": bg("Normal"),
         "panel.focused_border": fg("Directory"),
         "pane.focused_border": None,
-        "search.match_background": alpha(bg("Search"), "40"),
-        "search.active_match_background": alpha(bg("IncSearch"), "66"),
+        "search.match_background": bg("Search") + "40",
+        "search.active_match_background": bg("IncSearch") + "66",
 
-        "scrollbar.thumb.background": alpha(bg("PmenuThumb"), "80"),
+        "scrollbar.thumb.background": bg("PmenuThumb") + "80",
         "scrollbar.thumb.hover_background": bg("PmenuThumb"),
         "scrollbar.thumb.border": "#00000000",
         "scrollbar.track.background": "#00000000",
@@ -296,16 +295,16 @@ def build_style(colors_file, background):
         style[f"terminal.ansi.{name}"] = palette[i]
         style[f"terminal.ansi.bright_{name}"] = palette[i + 8]
         if name in colors.get("dim", {}):
-            style[f"terminal.ansi.dim_{name}"] = hex_color(colors["dim"][name])
+            style[f"terminal.ansi.dim_{name}"] = colors["dim"][name]
 
     style.update({
         "version_control.added": fg("Added"),
         "version_control.modified": fg("Changed"),
         "version_control.deleted": fg("Removed"),
-        "version_control.word_added": alpha(fg("Added"), "40"),
-        "version_control.word_deleted": alpha(fg("Removed"), "40"),
-        "version_control.conflict_marker.ours": alpha(fg("Added"), "1A"),
-        "version_control.conflict_marker.theirs": alpha(fg("DiagnosticInfo"), "1A"),
+        "version_control.word_added": fg("Added") + "40",
+        "version_control.word_deleted": fg("Removed") + "40",
+        "version_control.conflict_marker.ours": fg("Added") + "1A",
+        "version_control.conflict_marker.theirs": fg("DiagnosticInfo") + "1A",
     })
     for key, group in [
         ("error", "DiagnosticError"), ("warning", "DiagnosticWarn"),
@@ -321,7 +320,7 @@ def build_style(colors_file, background):
     cursor = fg("Normal")
     others = [palette[i] for i in (1, 2, 3, 4, 5, 6, 11)]
     style["players"] = [{"cursor": cursor, "background": cursor, "selection": bg("Visual")}] + [
-        {"cursor": c, "background": c, "selection": alpha(c, "3D")} for c in others
+        {"cursor": c, "background": c, "selection": c + "3D"} for c in others
     ]
 
     syntax = {}

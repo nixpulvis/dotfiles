@@ -22,8 +22,8 @@
 " Neovim needs 'notermguicolors' for this scheme to show.
 "
 " Zed's nixpulvis themes (dark and light) are generated from this file and the
-" Alacritty colors by ~/.config/zed/build-nixpulvis-theme; rerun it after
-" changing either.
+" Alacritty colors by scripts/build-nixpulvis-theme in the chezmoi repo. Rerun
+" it after changing either.
 
 hi clear
 if exists('syntax_on')

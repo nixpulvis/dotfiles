@@ -221,6 +221,7 @@ home/                        chezmoi source (renders to ~/)
   run_onchange_*             setup that reruns when its inputs change
   AppData/                   Windows config-path symlinks (see below)
   private_Library/           macOS launch agents
+scripts/                     build-nixpulvis-theme (Zed theme generator)
 test/                        sandbox.sh (throwaway HOME), docker.sh (Linux container)
 .github/workflows/test.yml   CI: sandbox.sh on macOS + Linux (also with omp off), docker.sh on Arch + Ubuntu
 ```
@@ -308,8 +309,10 @@ the terminal's own palette:
 - `dot_vim/colors/nixpulvis.vim` decides which terminal color each thing gets,
   by number only. Neovim loads it from `~/.vim` with `termguicolors` off.
 - `dot_config/zed/themes/nixpulvis.json` is generated from those two by
-  `~/.config/zed/build-nixpulvis-theme`. After changing either, run it, then
-  `chezmoi re-add ~/.config/zed/themes/nixpulvis.json`.
+  `scripts/build-nixpulvis-theme`, which writes it into the source directly.
+  Run it from the repo, e.g. `$(chezmoi source-path)/../scripts/build-nixpulvis-theme`.
+  It needs python3 and nvim. After changing either, run it, then
+  `chezmoi apply`.
 
 Alacritty imports `~/.config/alacritty/colors.toml`, a link to one of the two
 palettes. On macOS, `run_onchange_after_20-alacritty-color-mode.sh.tmpl` builds
