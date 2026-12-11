@@ -35,11 +35,7 @@ echo "Installing lua-language-server ${version} (${asset})..." >&2
 curl -fsSL "$url" -o "$tmp/luals.tar.gz"
 
 # Verify the checksum before unpacking.
-if command -v sha256sum >/dev/null 2>&1; then
-    echo "${sha}  $tmp/luals.tar.gz" | sha256sum -c - >/dev/null
-else
-    echo "${sha}  $tmp/luals.tar.gz" | shasum -a 256 -c - >/dev/null
-fi
+echo "${sha}  $tmp/luals.tar.gz" | sha256sum -c - >/dev/null
 
 mkdir -p "$tmp/root"
 tar -xzf "$tmp/luals.tar.gz" -C "$tmp/root"

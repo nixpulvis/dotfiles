@@ -32,11 +32,7 @@ echo "Installing omp ${version} (${asset})..." >&2
 curl -fsSL "$url" -o "$tmp"
 
 # Verify the checksum before trusting the binary.
-if command -v sha256sum >/dev/null 2>&1; then
-    echo "${sha}  ${tmp}" | sha256sum -c - >/dev/null
-else
-    echo "${sha}  ${tmp}" | shasum -a 256 -c - >/dev/null
-fi
+echo "${sha}  ${tmp}" | sha256sum -c - >/dev/null
 
 mkdir -p "$HOME/.bin"
 install -m 0555 "$tmp" "$dest"
