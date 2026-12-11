@@ -243,7 +243,7 @@ On Windows, Neovim and Alacritty read their config from `%LOCALAPPDATA%` and
 Windows needs Developer Mode (Settings > Privacy & security > For developers)
 or an elevated shell.
 
-The Unix shell files (`.bash_profile`, `.bashrc`, `.zshrc`, `~/.config/sh`,
+The Unix shell files (`.bash_profile`, `.bashrc`, `.zshenv`, `.zshrc`, `~/.config/sh`,
 fish, `~/.bin`) are still written on Windows. Git Bash reads `.bash_profile`
 and `.bashrc` (and through them `~/.config/sh`), otherwise they do nothing. WSL
 counts as Linux.
@@ -262,7 +262,9 @@ in [`home/.chezmoidata/shell.yaml`](home/.chezmoidata/shell.yaml), along with
 fish's greeting, which bash and zsh don't print.
 `home/.chezmoitemplates/shell-shared` renders them in each shell's syntax into
 `dot_config/fish/config.fish.tmpl` and, for bash and zsh,
-`dot_config/sh/env.sh.tmpl` (environment; also loaded by non-interactive bash)
+`dot_config/sh/env.sh.tmpl` (environment; also loaded by non-interactive bash,
+and by every zsh through `~/.zshenv`, which `.zshrc` repeats after macOS's
+`path_helper` reorders PATH)
 and `dot_config/sh/rc.sh.tmpl` (interactive setup). Shared values are written
 in double quotes, which mean the same in both syntaxes, so they can't contain
 `"`, `\` or backticks; rendering fails if one does.

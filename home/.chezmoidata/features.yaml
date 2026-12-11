@@ -31,7 +31,7 @@ features:
 
   zsh:
     enabled: true
-    targets: [.zshrc]
+    targets: [.zshrc, .zshenv]
     packages:
       # macOS already ships zsh.
       zsh: {pacman: zsh, apt: zsh}

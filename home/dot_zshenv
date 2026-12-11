@@ -1,0 +1,4 @@
+# zsh reads this for every shell, including scripts and `zsh -c`, so they get
+# the shared PATH and variables too. .zshrc loads env.sh again for interactive
+# shells, after macOS's path_helper has reordered PATH.
+[[ -f ~/.config/sh/env.sh ]] && . ~/.config/sh/env.sh

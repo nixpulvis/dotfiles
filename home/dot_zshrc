@@ -1,7 +1,8 @@
 # zsh reads this for interactive shells only, after /etc/zprofile, whose
 # path_helper (macOS) would otherwise reorder the PATH set in env.sh.
 
-# Environment shared with bash.
+# Environment shared with bash. .zshenv loads it too, but path_helper runs
+# between the two, so load it again to restore the PATH order.
 [[ -f ~/.config/sh/env.sh ]] && . ~/.config/sh/env.sh
 
 # Emacs-style line editing, like fish. Without this zsh picks vi mode because
