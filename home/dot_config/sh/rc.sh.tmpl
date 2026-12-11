@@ -27,7 +27,9 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 {{ end }}
 if command -v rbenv >/dev/null 2>&1; then
-	eval "$(rbenv init - $__sh)"
+	# --no-rehash skips rebuilding the shims, about 50 ms per shell. Run
+	# `rbenv rehash` after installing a gem with executables.
+	eval "$(rbenv init - --no-rehash $__sh)"
 fi
 {{ if $f.worktrunk }}
 # Worktrunk's wt wrapper, so `wt switch` can cd this shell into the worktree.

@@ -4,9 +4,14 @@
 
 {{ $f := includeTemplate "features" . | fromJson -}}
 {{ includeTemplate "shell-shared" (dict "shell" "fish" "part" "env" "data" .) }}
-# Setup rbenv.
+# Everything below the environment is for interactive shells only, so scripts
+# and `fish -c` start fast.
+if status is-interactive
+
+# Setup rbenv. --no-rehash skips rebuilding the shims, about 50 ms per shell.
+# Run `rbenv rehash` after installing a gem with executables.
 if type -q rbenv
-    source (rbenv init -|psub)
+    rbenv init - --no-rehash fish | source
 end
 
 {{ includeTemplate "shell-shared" (dict "shell" "fish" "part" "interactive" "data" .) }}
@@ -26,6 +31,8 @@ if type -q wt
     wt config shell init fish | source
 end
 {{ end }}
+end
+
 # Fish git config, for repos jj doesn't manage.
 set __fish_git_prompt_showdirtystate 'yes'
 set __fish_git_prompt_showstashstate 'yes'

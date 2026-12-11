@@ -17,13 +17,17 @@ shell:
   # candidates means the first one that exists. Missing directories are
   # skipped, and repeated entries removed.
   path:
-    - $HOME/.rbenv/bin
-    - /usr/local/bin
+    # rbenv init adds its shims in interactive shells. Listing them here too
+    # lets the PATH dedup cover them and gives scripts the same Ruby.
+    - $HOME/.rbenv/shims
     - $HOME/.bin
     - $HOME/.cargo/bin
     # Homebrew's rustup is keg-only.
     - [/opt/homebrew/opt/rustup/bin, /usr/local/opt/rustup/bin]
     - $HOME/.local/bin
+    # Below the user's own directories, so they can override system-wide
+    # installs. It is Homebrew's prefix on an Intel Mac.
+    - /usr/local/bin
     - /opt/homebrew/bin
     - /opt/homebrew/sbin
 

@@ -271,6 +271,9 @@ Those three files, `.bashrc` and `.zshrc` keep only what needs per-shell code:
 prompts, tool hooks (`fzf --fish`, `rbenv init`, Git Bash's ssh-agent), and
 zsh's history and completion.
 
+fish sets the environment and PATH in every shell, but runs rbenv, the aliases,
+fzf, `wt` and `setxkbmap` only in interactive ones.
+
 The prompts show a jj segment in jj workspaces and git's everywhere else, e.g.
 `(main *%>)`: the nearest bookmark (or @'s change id), then `*` for changes in
 an undescribed @, `%` for untracked paths, `!` conflict, `?` divergent, and `>`
