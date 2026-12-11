@@ -132,6 +132,9 @@ features:
     targets: [.config/jj, .config/worktrunk/jj-adopt]
     packages:
       jj: {brew: jj, pacman: jujutsu}
+      # jj-adopt copies the old worktree into the new workspace with rsync.
+      # macOS ships one.
+      rsync: {pacman: rsync, apt: rsync}
 
   # WeeChat through the ZNC bouncer, with its passphrase in the OS keyring.
   # Asked by `chezmoi init`.
