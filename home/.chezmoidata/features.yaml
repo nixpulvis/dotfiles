@@ -61,8 +61,8 @@ features:
       # Homebrew's is keg-only; shell.yaml puts its bin on PATH.
       rustup: {brew: rustup, pacman: rustup, apt: rustup, winget: Rustlang.Rustup}
 
-  # C and C++, with clangd for Neovim (lsp/clangd.lua). macOS has both from the
-  # Xcode Command Line Tools. Windows' LLVM package doesn't put them on PATH.
+  # C and C++, with clangd, which Neovim starts for C files. macOS has both
+  # from the Xcode Command Line Tools. Windows' LLVM package doesn't put them on PATH.
   clang:
     enabled: true
     packages:

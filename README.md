@@ -151,7 +151,8 @@ for it, so Linux without pacman downloads a pinned release with
 `rust` installs rustup, then the package script installs the stable toolchain
 if there's none, and the rust-analyzer and rust-src components, which match the
 toolchain that way. Homebrew's rustup is keg-only, so `shell.yaml` puts its
-`bin` on PATH. `clang` installs clang and clangd; macOS has both from the Xcode
+`bin` on PATH. `clang` installs clang and clangd, which Neovim starts for C and C++ with
+nvim-lspconfig's defaults; macOS has both from the Xcode
 Command Line Tools, and Windows gets neither, since LLVM's package doesn't put
 them on PATH.
 
