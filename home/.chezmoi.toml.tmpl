@@ -1,5 +1,5 @@
 {{/* Per-machine configuration. Answered once on `chezmoi init`, then persisted
-     in this machine's chezmoi config file. Re-run `chezmoi init` to change. */}}
+     in this machine's chezmoi config file. Run `chezmoi init --prompt` to change. */}}
 
 {{- $os := .chezmoi.os -}}
 {{- $wsl := false -}}
@@ -39,7 +39,7 @@
 {{- end -}}
 {{- $weechat := false -}}
 {{- if ne $os "windows" -}}
-{{-   $weechat = promptBoolOnce . "features.weechat.enabled" "Set up WeeChat? (ZNC bouncer login; passphrase in the OS keyring)" (or (eq $os "darwin") $graphical) -}}
+{{-   $weechat = promptBoolOnce . "features.weechat.enabled" "Set up WeeChat? (ZNC bouncer login; passphrase in the OS keyring)" $graphical -}}
 {{- end -}}
 
 {{/* Not a feature: whether to install software at all (every package install
@@ -65,7 +65,6 @@
 {{- if $weechat }}
     ircnick = {{ $ircnick | quote }}
 {{- end }}
-    wsl = {{ $wsl }}
     installPackages = {{ $installPackages }}
 {{- if eq $os "linux" }}
 [data.features.graphical]
