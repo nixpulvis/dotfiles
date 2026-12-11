@@ -178,7 +178,7 @@ features:
   ompOnDevice:
     enabled: true
     os: [darwin]
-    requires: [omp]
+    group: omp
     targets: [.bin/omp-od]
 
   # One ssh-agent per login: a systemd user service on Linux, a shared agent

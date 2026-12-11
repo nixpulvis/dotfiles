@@ -60,7 +60,7 @@ neovim:
 `core` (bash, the `~/.config/sh` files shared with zsh, and git) is always on.
 The rest: `fish`, `zsh`, `vim`, `neovim`, `rust`, `clang`, `ripgrep`, `fd`,
 `bat`, `fzf`, `eza`, `delta`, `cli` (jq, dust, fortune), `worktrunk`, `jj`,
-`weechat`, `pass`, `backup`, `omp`, `inkling`, `sshAgent`, `graphical`,
+`weechat`, `pass`, `backup`, `omp`, `inkling`, `ompOnDevice`, `sshAgent`, `graphical`,
 `alacritty`, `fonts`, `zed`, `wm` and `shareNetwork`.
 
 [`home/.chezmoitemplates/features`](home/.chezmoitemplates/features) resolves
@@ -221,7 +221,7 @@ home/                        chezmoi source (renders to ~/)
   AppData/                   Windows config-path symlinks (see below)
   private_Library/           macOS launch agents
 test/                        sandbox.sh (throwaway HOME), docker.sh (Linux container)
-.github/workflows/test.yml   CI: sandbox.sh on macOS + Linux, docker.sh on Arch + Ubuntu
+.github/workflows/test.yml   CI: sandbox.sh on macOS + Linux (also with omp off), docker.sh on Arch + Ubuntu
 ```
 
 ## Daily use

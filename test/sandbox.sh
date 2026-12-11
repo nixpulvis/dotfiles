@@ -6,6 +6,7 @@
 #   test/sandbox.sh          # preview: config + managed set + diff (writes nothing)
 #   test/sandbox.sh apply    # apply into the sandbox HOME (scripts skipped)
 #   KEEP=1 test/sandbox.sh   # keep the sandbox dir afterwards for inspection
+#   OMP=0 test/sandbox.sh    # answer no to the omp question
 #
 # Run it on whichever OS you want to check (macOS, Linux, or WSL). The gating
 # is evaluated for that OS.
@@ -37,7 +38,11 @@ cm() {
 
 printf 'sandbox : %s\nchezmoi : %s\nsource  : %s\n\n' "$D" "$CM" "$REPO"
 
-cm init --source "$REPO" --promptDefaults
+if [ "${OMP:-1}" = 0 ]; then
+    cm init --source "$REPO" --promptDefaults --promptBool "Install omp and manage its config?=false"
+else
+    cm init --source "$REPO" --promptDefaults
+fi
 
 # Pin sourceDir so later commands resolve the repo without --source.
 tmp="$CFG.tmp"; { printf 'sourceDir = "%s"\n' "$REPO"; cat "$CFG"; } > "$tmp" && mv "$tmp" "$CFG"

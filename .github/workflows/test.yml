@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v7
       - run: sh test/sandbox.sh
       - run: sh test/sandbox.sh apply
+      # Answering no to omp must still render: features that need it turn off.
+      - run: OMP=0 sh test/sandbox.sh apply
 
   # Full bootstrap with `chezmoi init --apply` inside a fresh Linux container.
   docker:
