@@ -152,7 +152,7 @@ features:
 
   backup:
     enabled: true
-    os: [darwin, linux]
+    os: [linux]
     requires: [pass]
     targets: [.bin/backup]
     packages:
