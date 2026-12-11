@@ -210,8 +210,9 @@ features:
     enabled: true
     group: graphical
     packages:
-      # No winget package; Windows installs Fira Mono via fonts.yaml.
-      fira-mono: {brew_cask: font-fira-mono, pacman: ttf-fira-mono, apt: fonts-firacode}
+      # No winget package; Windows installs Fira Mono via fonts.yaml. No apt
+      # package either: Debian and Ubuntu only ship Fira Code, a different family.
+      fira-mono: {brew_cask: font-fira-mono, pacman: ttf-fira-mono}
       fira-sans: {brew_cask: font-fira-sans, pacman: ttf-fira-sans}
 
   # No apt package; Zed's own installer is an unpinned script.
