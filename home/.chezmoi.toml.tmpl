@@ -42,10 +42,9 @@
 {{-   $weechat = promptBoolOnce . "features.weechat.enabled" "Set up WeeChat? (ZNC bouncer login; passphrase in the OS keyring)" (or (eq $os "darwin") $graphical) -}}
 {{- end -}}
 
-{{/* Not a feature: whether to install software at all (the enabled features'
-     packages, omp and the Windows fonts), for machines that get it some other
-     way. No means config only. */}}
-{{- $installPackages := promptBoolOnce . "installPackages" "Install software? (packages, omp and font downloads; no means config only)" true -}}
+{{/* Not a feature: whether to install software at all (every package install
+     and download), for machines that get it some other way. No means config only. */}}
+{{- $installPackages := promptBoolOnce . "installPackages" "Install software? (all package installs and downloads; no means config only)" true -}}
 
 {{- $name       := promptStringOnce . "name"       "Git user name"             "Nathan Lilienthal" -}}
 {{- $email      := promptStringOnce . "email"      "Git email (personal/work)" "nathan@nixpulvis.com" -}}

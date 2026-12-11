@@ -98,7 +98,9 @@ A feature's settings come from three places, later ones winning:
 | Install software?           | `installPackages`           | all          | yes                        |
 
 `graphical` is always on for macOS and Windows. `installPackages` isn't a
-feature: no means config only, with no packages, omp download or Windows fonts.
+feature: no means config only. It skips every package install and download,
+including omp, lua-language-server, Inkling, the Rust toolchain and the
+Windows fonts.
 The answers are saved per machine and reused on later runs. Use
 `chezmoi init --prompt` to answer them again.
 
