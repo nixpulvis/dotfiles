@@ -1,0 +1,24 @@
+{{- $f := includeTemplate "features" . | fromJson -}}
+{{- if $f.weechat -}}
+#!/bin/sh
+# ---- WeeChat: ZNC bouncer login --------------------------------------------
+# `chezmoi` sets up the connection and channels, and WeeChat reads its secured
+# data passphrase from the keyring, so there's no prompt on launch. The ZNC
+# password still has to be stored once by hand with `/secure set`. Only remind
+# when sec.conf has no `znc` entry yet; this script reruns whenever it changes.
+if ! grep -q '^znc = ' "$HOME/.config/weechat/sec.conf" 2>/dev/null; then
+cat >&2 <<'NOTE'
+
+NOTE: WeeChat is set up for your ZNC bouncer (ref8.net) as "{{ .ircnick }}",
+      autojoining: {{ .weechat.autojoin | join ", " }}. It reads its secured-data
+      passphrase from the OS keyring automatically -- no prompt on launch. Store
+      your ZNC password ONCE (the first encrypted entry needs the passphrase in
+      the environment; after that plain `weechat` just works):
+        env WEECHAT_PASSPHRASE="$(chezmoi secret keyring get --service weechat --user {{ .ircnick }})" weechat
+      then, inside WeeChat:
+        /secure set znc <ZNC password>
+        /save
+      The password option is already ${sec.data.znc}. Verify: /msg *status ListNetworks
+NOTE
+fi
+{{- end -}}

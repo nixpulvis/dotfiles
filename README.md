@@ -365,8 +365,9 @@ and inside WeeChat:
 
 The first encrypted entry needs the passphrase in the environment. After that,
 plain `weechat` works. `irc.conf` already points the password at
-`${sec.data.znc}`. Check the connection with `/msg *status ListNetworks`. The
-package install script prints these steps too.
+`${sec.data.znc}`. Check the connection with `/msg *status ListNetworks`.
+`run_onchange_after_30-weechat-note.sh.tmpl` prints these steps after
+`chezmoi apply` until `sec.conf` has the `znc` entry.
 
 The keyring has to be one the `chezmoi` CLI can reach: the login keychain on
 macOS (not iCloud Keychain or Passwords.app), or a running Secret Service

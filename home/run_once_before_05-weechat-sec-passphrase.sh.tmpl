@@ -37,5 +37,5 @@ if ! err=$({{ .chezmoi.executable | quote }} secret keyring set --service "$serv
 fi
 
 echo "NOTE: WeeChat secured-data passphrase generated and stored in the OS keyring." >&2
-echo "      Store your ZNC password once (see the reminder after package install)." >&2
+echo "      Store your ZNC password once (see the WeeChat note after this apply)." >&2
 {{- end -}}
