@@ -88,14 +88,14 @@ A feature's settings come from three places, later ones winning:
 
 `chezmoi init` asks for git name, email, and signing key, and these:
 
-| Question                    | Key                         | Asked on     | Default                    |
-| --------------------------- | --------------------------- | ------------ | -------------------------- |
-| Graphical machine?          | `features.graphical`        | Linux        | no on WSL, else yes        |
-| Window-manager stack?       | `features.wm`               | Linux        | no; yes implies graphical  |
-| Install omp?                | `features.omp`              | all          | yes                        |
-| Local Inkling model?        | `features.inkling`          | macOS + omp  | no                         |
-| Set up WeeChat? (and nick)  | `features.weechat`          | macOS, Linux | macOS yes, Linux graphical |
-| Install software?           | `installPackages`           | all          | yes                        |
+| Question                    | Key                          | Asked on     | Default                    |
+| --------------------------- | ---------------------------- | ------------ | -------------------------- |
+| Graphical machine?          | `features.graphical.enabled` | Linux        | no on WSL, else yes        |
+| Window-manager stack?       | `features.wm.enabled`        | Linux        | no; yes implies graphical  |
+| Install omp?                | `features.omp.enabled`       | all          | yes                        |
+| Local Inkling model?        | `features.inkling.enabled`   | macOS + omp  | no                         |
+| Set up WeeChat? (and nick)  | `features.weechat.enabled`   | macOS, Linux | macOS yes, Linux graphical |
+| Install software?           | `installPackages`            | all          | yes                        |
 
 `graphical` is always on for macOS and Windows. `installPackages` isn't a
 feature: no means config only. It skips every package install and download,
@@ -146,6 +146,13 @@ downloads Unsloth's llama.cpp build and a 13.6 GB GGUF into
 yet, so it isn't Homebrew's build;
 [`home/.chezmoidata/inkling.yaml`](home/.chezmoidata/inkling.yaml) has the pins
 and the steps for switching to Homebrew.
+
+`ompOnDevice` adds `omp-od PROMPT` (`dot_bin/executable_omp-od`) on macOS: omp
+with Apple's on-device model, no tools and an empty system prompt, for quick
+local questions. It is part of the `omp` group, so it turns off with omp.
+
+Neovim 0.11 or later is required, since the config uses `vim.lsp.config`. The
+`vim` feature only manages `~/.vimrc` and `~/.vim`. It installs no Vim.
 
 Neovim's language servers come with the features for their languages. `neovim`
 installs lua-language-server, for its own config. Debian/Ubuntu have no package
@@ -218,7 +225,8 @@ home/                        chezmoi source (renders to ~/)
                              pins: omp.yaml, inkling.yaml, fonts.yaml,
                              lua-language-server.yaml
   .chezmoitemplates/         feature resolver, package lists, overlay hook, shared
-                             shell settings renderer, WeeChat merge script
+                             shell settings renderer, jj-prompt, omp-theme-symbols,
+                             WeeChat merge script
   dot_*                      files that become ~/.*
   run_before_*               config drift check, runs on every apply
   run_once_*                 one-time setup scripts
