@@ -16,8 +16,6 @@ set statusbar-bg            "#161616"
 
 set inputbar-fg             "#cacaca"
 set inputbar-bg             "#161616"
-set inputbar-fg             "#cacaca"
-set inputbar-bg             "#161616"
 
 set completion-fg           "#cacaca"
 set completion-bg           "#161616"
@@ -26,7 +24,7 @@ set completion-group-bg     "#cacaca"
 set completion-highlight-fg "#161616"
 set completion-highlight-bg "#2cc81b"
 
-set notification-error-bg   "#fe320a"
+set notification-error-bg   "#fe340a"
 set notification-error-fg   "#161616"
 set notification-warning-bg "#ff8000"
 set notification-warning-fg "#161616"
