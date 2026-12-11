@@ -36,6 +36,7 @@ end
 # Fish git config, for repos jj doesn't manage.
 set __fish_git_prompt_showdirtystate 'yes'
 set __fish_git_prompt_showstashstate 'yes'
+set __fish_git_prompt_showuntrackedfiles 'yes'
 set __fish_git_prompt_showcolorhints
 
 # Sets __prompt_jj to the jj segment, " (name flags)" like the git one, when
@@ -102,6 +103,23 @@ function __prompt_jj
   set -g __prompt_jj " ($name$state$(set_color normal))"
 end
 
+# Prints $top, a linked worktree's top directory, without its own directory,
+# then $rest, the path below it, when that directory is named after $branch:
+# <branch> gives the parent, <repo>.<branch> drops the suffix. Fails otherwise.
+# The suffix is compared as text, so a glob character in $branch is literal.
+function __prompt_worktree_dir --argument-names top rest branch
+  set -l dir (path basename -- $top)
+  set -l suffix ".$branch"
+  set -l n (string length -- $suffix)
+  if test "$dir" = "$branch"
+    path normalize -- (path dirname -- $top)$rest
+  else if test "$(string sub -s -$n -- $dir)" = "$suffix"
+    echo (string sub -e -$n -- $top)$rest
+  else
+    return 1
+  end
+end
+
 # Sets __prompt_dir to prompt_pwd minus a linked worktree's own directory, so
 # the repo name is the last component and isn't abbreviated; the VCS segment
 # still shows the branch. Worktrunk names the directory <branch> (inside a bare
@@ -122,15 +140,8 @@ function __prompt_pwd
     set -g __prompt_show_git
     if test -f $__prompt_jj_top/.jj/repo
       set -l rest (string replace -- $__prompt_jj_top '' $PWD)
-      set -l dir (path basename -- $__prompt_jj_top)
       for branch in (string replace -a / - -- $__prompt_jj_names)
-        if test "$dir" = "$branch"
-          set p (path normalize -- (path dirname -- $__prompt_jj_top)"$rest")
-          break
-        else if string match -qr -- (string escape --style=regex -- ".$branch")'$' $dir
-          set p (string sub -e -(string length -- ".$branch") -- $__prompt_jj_top)"$rest"
-          break
-        end
+        set -l short (__prompt_worktree_dir $__prompt_jj_top "$rest" $branch); and set p $short; and break
       end
     end
     set -g __prompt_dir (prompt_pwd $p)
@@ -149,14 +160,7 @@ function __prompt_pwd
       set top (string replace -r -- (string escape --style=regex -- $rest)'$' '' $PWD)
     end
     if test "$top$rest" = "$PWD"
-      set -l dir (path basename -- $top)
-      set -l branch (string replace -a / - -- $info[6])
-      # Git refnames can't contain glob characters, so $branch is literal.
-      if test "$dir" = "$branch"
-        set p (path normalize -- (path dirname -- $top)$rest)
-      else if string match -q -- "*.$branch" $dir
-        set p (string sub -e -(string length -- ".$branch") -- $top)$rest
-      end
+      set -l short (__prompt_worktree_dir $top "$rest" (string replace -a / - -- $info[6])); and set p $short
     end
   end
   set -g __prompt_dir (prompt_pwd $p)
@@ -167,8 +171,8 @@ function fish_prompt
   set -l vcs $__prompt_jj
   test -n "$__prompt_show_git"; and set vcs (__fish_git_prompt)
   printf '%s%s%s@%s%s%s:%s%s%s%s $ ' \
-  (set_color red) (whoami) (set_color normal) \
-  (set_color blue) (hostname) (set_color normal) \
+  (set_color red) $USER (set_color normal) \
+  (set_color blue) (prompt_hostname) (set_color normal) \
   (set_color green) $__prompt_dir (set_color normal) \
   "$vcs"
 end
