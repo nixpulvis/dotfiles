@@ -54,12 +54,6 @@ auto-track-bookmarks = "*"
 # which jj leaves detached, so wt sees it. The bookmark is Git's branch, or
 # after jj x the nearest one below; never several, since a new wt branch shares
 # its commit with the one it came from. With none it just commits.
-#
-# Plan, to try on parser-combinator first: drop the workspace = branch mapping.
-# i becomes plain commit, workspaces come from jj workspace add (no jj-adopt or
-# worktrunk hooks), and bookmarks are only set for pushing (jj bookmark set
-# <name> -r @- && jj git push -b <name>, or jj git push -c @-). Costs wt and
-# Git's branch view in jj projects.
 i = ["util", "exec", "--", "sh", "-c", 'b=$(git symbolic-ref -q --short HEAD || jj log -r "heads(::@ & bookmarks())" --no-graph -T "local_bookmarks.map(|b| b.name())"); case $b in *" "*) echo "jj i: several bookmarks ($b); jj commit, then jj bookmark advance --to @- <name>" >&2; exit 1;; esac; jj commit "$@" && { [ -z "$b" ] || { jj bookmark advance --to @- "exact:$b" && git switch -q "$b"; }; }', "jj-i"]
 up = ["git", "fetch", "--all-remotes"]
 c = ["git", "clone"]
