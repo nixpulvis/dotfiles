@@ -124,6 +124,8 @@ it from a Homebrew tap (the omp feature's package). Linux and Windows download a
 pinned release binary into `~/.bin` with
 `run_once_after_15-install-omp.{sh,ps1}.tmpl`. To upgrade, bump the version and
 checksums in [`home/.chezmoidata/omp.yaml`](home/.chezmoidata/omp.yaml).
+The pin can be older than the tap, so check that the extensions in
+`home/dot_omp/private_agent/extensions` still load when you bump it.
 
 `jj` installs [Jujutsu](https://jj-vcs.github.io/jj/) with the one-letter
 aliases from `~/.gitconfig`; `jj i` commits, advances the nearest bookmark,
