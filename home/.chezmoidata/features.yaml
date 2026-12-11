@@ -233,16 +233,29 @@ features:
       - .config/user-dirs.dirs
       - .xinitrc
       - .X
+    # i3/lock and sway/lock use the flags of i3lock-color and swaylock-effects,
+    # which are AUR-only, so they are not listed here. Install them by hand.
     packages:
       sway: {pacman: sway, apt: sway}
       i3: {pacman: i3-wm, apt: i3}
       i3blocks: {pacman: i3blocks, apt: i3blocks}
-      dmenu: {pacman: dmenu}
+      dmenu: {pacman: dmenu, apt: suckless-tools}
       rofi: {pacman: rofi, apt: rofi}
       feh: {pacman: feh, apt: feh}
-      swaybg: {pacman: swaybg}
-      swayidle: {pacman: swayidle}
+      swaybg: {pacman: swaybg, apt: swaybg}
+      swayidle: {pacman: swayidle, apt: swayidle}
+      swaylock: {pacman: swaylock, apt: swaylock}
+      xautolock: {pacman: xautolock, apt: xautolock}
+      rofimoji: {pacman: rofimoji, apt: rofimoji}
+      xclip: {pacman: xclip, apt: xclip}
+      # For the i3blocks scripts: amixer, acpi, mpstat, sensors and bc.
+      alsa-utils: {pacman: alsa-utils, apt: alsa-utils}
+      acpi: {pacman: acpi, apt: acpi}
+      sysstat: {pacman: sysstat, apt: sysstat}
+      lm-sensors: {pacman: lm_sensors, apt: lm-sensors}
+      bc: {pacman: bc, apt: bc}
       grim: {pacman: grim, apt: grim}
+      maim: {pacman: maim, apt: maim}
       slurp: {pacman: slurp, apt: slurp}
       zathura: {pacman: zathura, apt: zathura}
       zathura-pdf: {pacman: zathura-pdf-poppler, apt: zathura-pdf-poppler}
