@@ -17,7 +17,7 @@ account={{ .ircnick | quote }}
 
 # Keep an existing passphrase. A new one would make anything already stored in
 # sec.conf impossible to decrypt.
-if v=$(chezmoi secret keyring get --service "$service" --user "$account" 2>/dev/null) \
+if v=$({{ .chezmoi.executable | quote }} secret keyring get --service "$service" --user "$account" 2>/dev/null) \
    && [ -n "$v" ]; then
     exit 0
 fi
@@ -28,7 +28,7 @@ if ! pass=$(openssl rand -base64 32 2>/dev/null) || [ -z "$pass" ]; then
 fi
 pass=$(printf '%s' "$pass" | tr -d '\n')
 
-if ! err=$(chezmoi secret keyring set --service "$service" --user "$account" --value "$pass" 2>&1); then
+if ! err=$({{ .chezmoi.executable | quote }} secret keyring set --service "$service" --user "$account" --value "$pass" 2>&1); then
     echo "NOTE: Skipping WeeChat passphrase storage -- OS keyring unavailable." >&2
     echo "      (${err})" >&2
     echo "      Install/enable a Secret Service provider, then re-run:" >&2
