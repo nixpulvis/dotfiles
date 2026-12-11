@@ -16,6 +16,7 @@ REPO=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 MODE=${1:-diff}
 
 D=$(mktemp -d)
+trap '[ "${KEEP:-0}" = 1 ] && printf "\nkept sandbox: %s\n" "$D" || rm -rf "$D"' EXIT
 SBHOME="$D/home"; mkdir -p "$SBHOME"
 CFGDIR="$D/cfg"; CFG="$CFGDIR/chezmoi/chezmoi.toml"
 
@@ -66,10 +67,4 @@ esac
 
 echo
 echo "=== package script that WOULD run on this OS (previewed, not executed) ==="
-cm execute-template < "$REPO/home/run_once_after_10-install-packages.sh.tmpl" 2>/dev/null | grep -v '^$' | head -40 || true
-
-if [ "${KEEP:-0}" = "1" ]; then
-    printf '\nkept sandbox: %s\n' "$D"
-else
-    rm -rf "$D"
-fi
+cm execute-template < "$REPO/home/run_once_after_10-install-packages.sh.tmpl" | grep -v '^$' | head -40 || true
